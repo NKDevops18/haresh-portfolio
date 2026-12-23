@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #041022;
+  --color-navy-900: #071A35;
+  --color-navy-800: #0B2345;
+  --color-navy-700: #11315D;
+  --color-gold-500: #D4AF37;
+  --color-gold-300: #F2D58A;
+  --color-gold-600: #B38E24;
+  --color-ivory: #F5F5F2;
+  --color-silver: #B8C2D1;
+
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #071A35;
+    color: #F5F5F2;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background: radial-gradient(circle at 50% 0%, #0d2b54 0%, #071A35 48%, #041022 100%);
+    min-height: 100vh;
+    overflow-x: clip;
+    color: #F5F5F2;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.28);
+    color: #F2D58A;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #041022;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #D4AF37 0%, #8C6D1F 100%);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F2D58A;
+  }
+}
+
+/* Luxury Metallic Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #F2D58A 0%,
+    #D4AF37 38%,
+    #FFF1C1 60%,
+    #B88E26 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-subtle {
+  background: linear-gradient(90deg, #F2D58A 0%, #D4AF37 50%, #F2D58A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sophisticated Glassmorphism Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 35, 69, 0.58) 0%,
+    rgba(7, 26, 53, 0.42) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  box-shadow:
+    0 24px 60px rgba(2, 9, 20, 0.45),
+    inset 0 1px 0 rgba(242, 213, 138, 0.14);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(242, 213, 138, 0.42);
+  box-shadow:
+    0 28px 70px rgba(2, 9, 20, 0.6),
+    0 0 36px rgba(212, 175, 55, 0.12),
+    inset 0 1px 0 rgba(242, 213, 138, 0.25);
+}
+
+/* Gold hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Hide default cursor only when custom cursor is active on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button {
+    cursor: none;
+  }
+}
+
+/* Subtle shimmer sweep for luxury CTAs and accents */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-shimmer {
+  animation: goldShimmer 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 7s ease-in-out infinite;
+}
+
+@keyframes circuitDash {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-circuit-trace {
+  stroke-dasharray: 80 520;
+  animation: circuitDash 8s linear infinite;
+}
+
+.animate-circuit-trace-slow {
+  stroke-dasharray: 110 490;
+  animation: circuitDash 13s linear infinite;
+}
+
+.animate-circuit-trace-reverse {
+  stroke-dasharray: 70 530;
+  animation: circuitDash 11s linear infinite reverse;
+}
